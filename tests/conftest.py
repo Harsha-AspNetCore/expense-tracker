@@ -1,7 +1,10 @@
 from collections.abc import Callable
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
+
+from expense_tracker import storage
 
 
 def make_expense(date_text: str, description: str, category: str, amount: str) -> dict:
@@ -34,3 +37,12 @@ def type_answers(monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
         monkeypatch.setattr("builtins.input", lambda prompt: next(replies))
 
     return answer
+
+
+@pytest.fixture
+def data_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Point the storage module's files at a temporary folder, and return it."""
+    monkeypatch.setattr(storage, "EXPENSES_PATH", tmp_path / "expenses.json")
+    monkeypatch.setattr(storage, "BUDGETS_PATH", tmp_path / "budgets.json")
+    monkeypatch.setattr(storage, "BACKUP_PATH", tmp_path / "expenses-backup.json")
+    return tmp_path
