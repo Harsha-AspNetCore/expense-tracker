@@ -1,0 +1,24 @@
+from decimal import Decimal
+
+import pytest
+
+
+def make_expense(date_text: str, description: str, category: str, amount: str) -> dict:
+    """Return one expense dictionary, with its amount as a Decimal."""
+    return {
+        "date": date_text,
+        "description": description,
+        "category": category,
+        "amount": Decimal(amount),
+    }
+
+
+@pytest.fixture
+def sample_expenses() -> list[dict]:
+    """Return four of Maya's expenses from November 2026."""
+    return [
+        make_expense("2026-11-01", "Rent", "Housing", "1650.00"),
+        make_expense("2026-11-03", "Weekly groceries", "Groceries", "84.37"),
+        make_expense("2026-11-06", "Team dinner", "Dining", "126.40"),
+        make_expense("2026-11-14", "Birthday brunch", "Dining", "92.15"),
+    ]
