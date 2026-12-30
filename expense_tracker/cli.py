@@ -25,6 +25,8 @@ def add_expense(expenses: list[dict]) -> None:
     amount = ask_amount("Amount: $")
     if not amount.is_finite() or amount <= 0:
         raise ValueError(f"the amount must be a number above $0.00, not {amount}")
+    if amount != round(amount, 2):
+        raise ValueError(f"the amount must be in whole cents, not {amount}")
     expense = {
         "date": date_text,
         "description": description,

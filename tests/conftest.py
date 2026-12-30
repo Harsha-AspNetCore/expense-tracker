@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from decimal import Decimal
 
 import pytest
@@ -22,3 +23,14 @@ def sample_expenses() -> list[dict]:
         make_expense("2026-11-06", "Team dinner", "Dining", "126.40"),
         make_expense("2026-11-14", "Birthday brunch", "Dining", "92.15"),
     ]
+
+
+@pytest.fixture
+def type_answers(monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
+    """Return a function that makes input give back each answer in turn."""
+
+    def answer(*answers: str) -> None:
+        replies = iter(answers)
+        monkeypatch.setattr("builtins.input", lambda prompt: next(replies))
+
+    return answer
