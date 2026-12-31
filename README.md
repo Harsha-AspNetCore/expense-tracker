@@ -20,6 +20,8 @@ uv run python -m expense_tracker.cli
 
 The commands are `add`, `list`, `total`, `budgets`, `report`, `export` and `quit`.
 
+Your expenses and budgets are kept in `data/expenses.db`, a SQLite database. On its first start, the tracker copies them from `expenses.json` and `budgets.json`, if an older version left them there.
+
 ## Running the tests
 
 ```shell
@@ -32,4 +34,4 @@ To see which lines the tests don't run yet:
 uv run pytest --cov=expense_tracker --cov-report=term-missing
 ```
 
-Built with Python, and tested with [pytest](https://docs.pytest.org/).
+Built with Python and SQLite, and tested with [pytest](https://docs.pytest.org/).

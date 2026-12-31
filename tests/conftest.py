@@ -42,6 +42,7 @@ def type_answers(monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
 @pytest.fixture
 def data_files(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Point the storage module's files at a temporary folder, and return it."""
+    monkeypatch.setattr(storage, "DATABASE_PATH", tmp_path / "expenses.db")
     monkeypatch.setattr(storage, "EXPENSES_PATH", tmp_path / "expenses.json")
     monkeypatch.setattr(storage, "BUDGETS_PATH", tmp_path / "budgets.json")
     monkeypatch.setattr(storage, "BACKUP_PATH", tmp_path / "expenses-backup.json")

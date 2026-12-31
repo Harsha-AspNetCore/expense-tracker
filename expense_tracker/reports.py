@@ -2,6 +2,8 @@
 
 from decimal import Decimal
 
+from expense_tracker.storage import month_totals
+
 
 def list_expenses(expenses: list[dict]) -> None:
     """Print every expense in aligned columns."""
@@ -53,10 +55,8 @@ def month_report(expenses: list[dict]) -> None:
     if not month_expenses:
         print(f"No expenses in {month}.")
         return
-    totals = category_totals(month_expenses)
-    ranked = sorted(totals.items(), key=lambda item: item[1], reverse=True)
     print(f"Spending in {month}")
-    for category, amount in ranked:
+    for category, amount in month_totals(month).items():
         print(f"{category:<15}${amount:>9,.2f}")
     print(f"{'Total':<15}${total_spent(month_expenses):>9,.2f}")
     largest = max(month_expenses, key=lambda expense: expense["amount"])

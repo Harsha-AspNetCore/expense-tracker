@@ -9,6 +9,7 @@ from expense_tracker.reports import (
 from expense_tracker.storage import (
     DATA_FOLDER,
     export_expenses,
+    import_json_files,
     load_budgets,
     load_expenses,
     save_budgets,
@@ -40,6 +41,7 @@ def add_expense(expenses: list[dict]) -> None:
 def main() -> None:
     """Show the banner and run the menu until the user quits."""
     DATA_FOLDER.mkdir(parents=True, exist_ok=True)
+    import_json_files()
     budgets = load_budgets()
     save_budgets(budgets)
     expenses = load_expenses()
